@@ -1,0 +1,145 @@
+<app-head-bar></app-head-bar>
+
+<app-search-bar 
+  [autos]="autoList" 
+  (onSelectAuto)="selectAuto($event)">
+</app-search-bar>
+
+@if(selectedAuto) {
+  <div class="car-details-section" id="car-details">
+    <div class="container">
+      <div class="details-header">
+        <h2 class="details-title">{{selectedAuto.brand}} {{selectedAuto.model}}</h2>
+        <button class="btn btn-close" (click)="closeDetails()" aria-label="Close">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      
+      <div class="details-content">
+        <div class="row">
+          <div class="col-lg-6">
+            <div class="main-image">
+              <img [src]="selectedAuto.photo" [alt]="selectedAuto.brand + ' ' + selectedAuto.model" class="img-fluid">
+              <div class="image-badge">
+                <span class="badge bg-primary">{{selectedAuto.availability}} Available</span>
+                <span class="badge bg-success ms-2">{{selectedAuto.power}} HP</span>
+                <span class="badge bg-warning ms-2 text-dark">{{selectedAuto.price | currency:'TND':'symbol':'1.0-0'}}</span>
+              </div>
+            </div>
+            
+            <div class="specifications mt-4">
+              <h4>Specifications</h4>
+              <div class="specs-grid">
+                <div class="spec-item">
+                  <i class="bi bi-speedometer2"></i>
+                  <div>
+                    <small>Power</small>
+                    <h6>{{selectedAuto.power}} HP</h6>
+                  </div>
+                </div>
+                <div class="spec-item">
+                  <i class="bi bi-currency-dollar"></i>
+                  <div>
+                    <small>Price</small>
+                    <h6>{{selectedAuto.price | currency:'TND':'symbol':'1.0-0'}}</h6>
+                  </div>
+                </div>
+                <div class="spec-item">
+                  <i class="bi bi-box-seam"></i>
+                  <div>
+                    <small>Availability</small>
+                    <h6>{{selectedAuto.availability}} units</h6>
+                  </div>
+                </div>
+                <div class="spec-item">
+                  <i class="bi bi-star-fill"></i>
+                  <div>
+                    <small>Premium</small>
+                    <h6>Luxury Class</h6>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-lg-6">
+            <div class="description-section">
+              <h4>Description</h4>
+              <p class="car-description">{{selectedAuto.description}}</p>
+              
+              <div class="features-list">
+                <h5 class="mt-4">Key Features</h5>
+                <ul>
+                  <li><i class="bi bi-check-circle-fill text-success"></i> Premium Luxury Interior</li>
+                  <li><i class="bi bi-check-circle-fill text-success"></i> Advanced Safety Systems</li>
+                  <li><i class="bi bi-check-circle-fill text-success"></i> Latest Technology Package</li>
+                  <li><i class="bi bi-check-circle-fill text-success"></i> High Performance Engine</li>
+                  <li><i class="bi bi-check-circle-fill text-success"></i> Premium Sound System</li>
+                  <li><i class="bi bi-check-circle-fill text-success"></i> Full Warranty Coverage</li>
+                </ul>
+              </div>
+              
+              <div class="action-buttons mt-4">
+                <button class="btn btn-primary btn-lg me-3">
+                  <i class="bi bi-telephone"></i> Contact Sales
+                </button>
+                <button class="btn btn-outline-primary btn-lg">
+                  <i class="bi bi-calendar-check"></i> Schedule Test Drive
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- Add Footer Component -->
+<footer class="showroom-footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4">
+        <h5>Premium Auto Showroom</h5>
+        <p>Your trusted partner for luxury and premium vehicles in Tunisia.</p>
+        <div class="social-icons">
+          <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-6">
+        <h6>Quick Links</h6>
+        <ul class="footer-links">
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Inventory</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Services</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <h6>Brands</h6>
+        <ul class="footer-links">
+          <li><a href="#">Mercedes Benz</a></li>
+          <li><a href="#">BMW</a></li>
+          <li><a href="#">Audi</a></li>
+          <li><a href="#">Land Rover</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3">
+        <h6>Contact Info</h6>
+        <ul class="contact-info">
+          <li><i class="bi bi-geo-alt"></i> Tunis, Tunisia</li>
+          <li><i class="bi bi-telephone"></i> +216 70 000 000</li>
+          <li><i class="bi bi-envelope"></i> info@showroomauto.tn</li>
+          <li><i class="bi bi-clock"></i> Mon-Fri: 9AM-6PM</li>
+        </ul>
+      </div>
+    </div>
+    <hr>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Premium Auto Showroom. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

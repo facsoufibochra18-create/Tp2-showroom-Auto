@@ -1,0 +1,126 @@
+<div class="search-container" id="cars-section">
+  <div class="container">
+    <!-- Advanced Search Filters -->
+    <div class="advanced-filters">
+      <div class="row g-3">
+        
+        
+        <div class="col-lg-3 col-md-6">
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-tag"></i></span>
+            <select class="form-select" #priceFilter (change)="filterByPrice(priceFilter.value)">
+              <option value="all">All Prices</option>
+              <option value="low">Under 200 TND</option>
+              <option value="medium">200 - 350 TND</option>
+              <option value="high">Above 350 TND</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6">
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-lightning-charge"></i></span>
+            <select class="form-select" #powerFilter (change)="filterByPower(powerFilter.value)">
+              <option value="all">All Power</option>
+              <option value="low">Under 10 HP</option>
+              <option value="medium">10 - 15 HP</option>
+              <option value="high">Above 15 HP</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6">
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-car-front"></i></span>
+            <select class="form-select" #brandFilter (change)="filterByBrand(brandFilter.value)">
+              <option value="all">All Brands</option>
+              @for(brand of uniqueBrands; track brand) {
+                <option [value]="brand">{{brand}}</option>
+              }
+            </select>
+          </div>
+        </div>
+      </div>
+      
+      <div class="filter-info mt-3" *ngIf="activeFilters.length > 0">
+        <small class="text-muted">
+          Active filters: {{activeFilters.join(', ')}}
+          <a href="#" class="text-danger ms-2" (click)="clearFilters()">Clear all</a>
+        </small>
+      </div>
+    </div>
+    
+    <!-- Results Counter -->
+    <div class="results-info mt-4">
+      <h3 class="section-title">Our Premium Collection</h3>
+      <p class="text-muted">{{selectedAutos.length}} car(s) found</p>
+    </div>
+    
+    <!-- Cars Grid -->
+    <div class="row g-4 cars-grid">
+      @if(selectedAutos.length > 0) {
+        @for(auto of selectedAutos; track auto.id; let index = $index) {
+          <div class="col-xl-3 col-lg-4 col-md-6">
+            <div class="car-card">
+              <div class="car-image-container">
+                <img [src]="auto.photo" [alt]="auto.brand + ' ' + auto.model" class="car-image">
+                @if(auto.availability < 5) {
+                  <span class="availability-badge">Only {{auto.availability}} left</span>
+                }
+                <div class="car-overlay">
+                  <button class="btn btn-light btn-view" (click)="showDetails(auto)">
+                    <i class="bi bi-eye"></i> Quick View
+                  </button>
+                </div>
+              </div>
+              
+              <div class="car-info">
+                <div class="car-header">
+                  <h5 class="car-title">{{auto.brand}} {{auto.model}}</h5>
+                  <span class="car-price">{{auto.price | currency:'TND':'symbol':'1.0-0'}}</span>
+                </div>
+                
+                <div class="car-specs">
+                  <div class="spec-item">
+                    <i class="bi bi-lightning-charge"></i>
+                    <span>{{auto.power}} HP</span>
+                  </div>
+                  <div class="spec-item">
+                    <i class="bi bi-gear"></i>
+                    <span>Automatic</span>
+                  </div>
+                  <div class="spec-item">
+                    <i class="bi bi-fuel-pump"></i>
+                    <span>Hybrid</span>
+                  </div>
+                </div>
+                
+                <p class="car-description">{{auto.description | slice:0:100}}...</p>
+                
+                <div class="car-actions">
+                  <button class="btn btn-primary btn-details" (click)="showDetails(auto)">
+                    <i class="bi bi-info-circle"></i> Full Details
+                  </button>
+                  <button class="btn btn-outline-success" (click)="contactAboutCar(auto)">
+                    <i class="bi bi-chat"></i> Inquire
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      } @else {
+        <div class="col-12">
+          <div class="no-results text-center py-5">
+            <i class="bi bi-car-front-fill no-results-icon"></i>
+            <h4>No cars found</h4>
+            <p class="text-muted">Try adjusting your search filters</p>
+            <button class="btn btn-primary mt-3" (click)="clearFilters()">
+              Clear Filters
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>
